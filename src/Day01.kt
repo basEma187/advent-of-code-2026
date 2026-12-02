@@ -1,21 +1,18 @@
 fun main() {
-    fun part1(input: List<String>): Int {
-        return input.size
-    }
+    fun List<Long>.frequencies(): Map<Long, Int> = groupingBy { it }.eachCount()
 
-    fun part2(input: List<String>): Int {
-        return input.size
-    }
+    fun List<Long>.sortedByFrequency(): List<Long> =
+        frequencies().entries.sortedBy { it.value }.map { it.key }
 
-    // Test if implementation meets criteria from the description, like:
-    check(part1(listOf("test_input")) == 1)
+    fun List<Long>.product(): Long = fold(1L, Long::times)
 
-    // Or read a large test input from the `src/Day01_test.txt` file:
-    val testInput = readInput("Day01_test")
-    check(part1(testInput) == 1)
+    fun part1(input: List<Long>): Long = input.sortedByFrequency().takeLast(3).product()
 
-    // Read the input from the `src/Day01.txt` file.
-    val input = readInput("Day01")
+    fun part2(input: List<Long>): Long = input.sortedByFrequency().take(3).product()
+
+
+    val testInput = readInputAsLongs("Day01_test")
+    val input = readInputAsLongs("Day01")
     part1(input).println()
     part2(input).println()
 }
